@@ -1,16 +1,9 @@
-# React + Vite
+This project is a homework assignment given in a react course, to practice react components, state, and debugging.
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+To run the project open the integrated terminal for "series-react" and write "npm install" press enter and then write "npm run dev" and press enter.
 
-Currently, two official plugins are available:
+1.Because changing a regular variable like let votes only updates it in memory and react doesn't show that anything has changed on screen, using useState keeps the value between renders and tells react to re-render the component whenever we update it with setVotes
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+2.I used series.id as the key because each series has its own unique id. Using the index is bad here because when we filter or sort the list the indexes change, which can mix up the components and attach a card's state to the wrong series.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+3.Because sort() changes the array itself in place instead of returning a new copy, that would overwrite the original data and when turning off the sort button it wouldn't revert back to the original order.
