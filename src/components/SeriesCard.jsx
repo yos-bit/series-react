@@ -1,4 +1,5 @@
 import { useState } from "react";
+import SeasonList from "./SeasonList";
 
 function SeriesCard({
   title,
@@ -10,6 +11,7 @@ function SeriesCard({
   seasons,
 }) {
   const [isSaved, setIsSaved] = useState(false);
+  const [showEpisodes, setShowEpisodes] = useState(false);
 
   return (
     <article className={`series-card ${isSaved ? "series-card--saved" : ""}`}>
@@ -30,6 +32,7 @@ function SeriesCard({
 
       {nextYear && <p className="series-card__next">עונה חדשה ב-{nextYear}</p>}
 
+      {/* Action buttons row */}
       <div className="series-card__actions">
         <button
           type="button"
@@ -38,7 +41,18 @@ function SeriesCard({
         >
           {isSaved ? "★ שמורה" : "☆ לשמור"}
         </button>
+
+        <button
+          type="button"
+          className="btn"
+          onClick={() => setShowEpisodes((prev) => !prev)}
+        >
+          {showEpisodes ? "הסתר פרקים" : "הצג פרקים"}
+        </button>
       </div>
+
+      {/* Conditionally render the colleague's SeasonList component when open */}
+      {showEpisodes && <SeasonList seasons={seasons} />}
     </article>
   );
 }
