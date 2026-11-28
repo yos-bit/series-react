@@ -9,8 +9,9 @@ function SeriesCard({
   ended,
   nextYear,
   seasons,
+  isSaved,
+  onToggleSaved,
 }) {
-  const [isSaved, setIsSaved] = useState(false);
   const [showEpisodes, setShowEpisodes] = useState(false);
 
   return (
@@ -32,13 +33,8 @@ function SeriesCard({
 
       {nextYear && <p className="series-card__next">עונה חדשה ב-{nextYear}</p>}
 
-      {/* Action buttons row */}
       <div className="series-card__actions">
-        <button
-          type="button"
-          className="btn"
-          onClick={() => setIsSaved((prev) => !prev)}
-        >
+        <button type="button" className="btn" onClick={onToggleSaved}>
           {isSaved ? "★ שמורה" : "☆ לשמור"}
         </button>
 

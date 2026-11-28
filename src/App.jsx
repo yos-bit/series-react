@@ -6,7 +6,13 @@ import { useState } from "react";
 function App() {
   const [onlyRunning, setOnlyRunning] = useState(false);
   const [sortByYear, setSortByYear] = useState(false);
+  const [savedIds, setSavedIds] = useState([]);
 
+  const toggleSaved = (id) => {
+    setSavedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+    );
+  };
   // Derive the displayed list on each render without mutating the original array
   let displayedSeries = onlyRunning
     ? series.filter((item) => !item.ended)
@@ -20,7 +26,11 @@ function App() {
 
   return (
     <>
-      <Header platform={platform} count={series.length} />
+      <Header
+        platform={platform}
+        count={series.length}
+        savedCount={savedIds.length}
+      />
 
       <main className="page">
         <div className="toolbar">
@@ -42,7 +52,11 @@ function App() {
         </div>
 
         <h2 className="page__title">הסדרות ({displayedSeries.length})</h2>
-        <SeriesList series={displayedSeries} />
+        <SeriesList
+          series={displayedSeries}
+          savedIds={savedIds}
+          onToggleSaved={toggleSaved}
+        />
       </main>
     </>
   );
