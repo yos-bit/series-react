@@ -1,9 +1,10 @@
+import { useState } from "react";
+
 function EpisodeItem({ title, rating, duration }) {
-  let votes = 0;
+  const [votes, setVotes] = useState(0);
 
   const addVote = () => {
-    votes = votes + 1;
-    console.log("votes:", votes);
+    setVotes((prev) => prev + 1);
   };
 
   return (
@@ -12,7 +13,7 @@ function EpisodeItem({ title, rating, duration }) {
       <span className="episode__info">
         <span className="episode__rating">★ {rating}</span> · {duration} דק'
       </span>
-      <button className="episode__vote" onClick={addVote}>
+      <button type="button" className="episode__vote" onClick={addVote}>
         👍 {votes}
       </button>
     </li>
