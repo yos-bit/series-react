@@ -15,6 +15,7 @@ function SeasonList({ seasons }) {
             <ul className="episode-list">
               {season.episodes.map((episode) => (
                 <EpisodeItem
+                  key={episode.id ?? episode.title}
                   title={episode.title}
                   rating={episode.rating}
                   duration={episode.duration}
